@@ -71,6 +71,40 @@
 - 生成 `DFW1-...` 调试码，或粘贴调试码导入配置；
 - 复制包含当前配置与设备信息的调试报告。
 
+## 源码与构建
+
+本仓库包含 Android 工程源码，源码位于 `app/src/main/java/com/dsh/deltawheel/`。当前源码由 v2.4 APK 反编译还原并整理为可构建工程，保留了原有的类名、资源名和功能逻辑，用于存档和后续维护。
+
+构建环境：
+
+- JDK 17
+- Android SDK Platform 29
+- Android Build-Tools 30.0.3
+- Gradle 7.6.4（仓库已包含 Gradle Wrapper）
+
+构建 Debug APK：
+
+```bash
+export ANDROID_HOME=/path/to/android-sdk
+./gradlew assembleDebug
+```
+
+产物：`app/build/outputs/apk/debug/app-debug.apk`。
+
+构建 Release APK：
+
+```bash
+./gradlew assembleRelease
+```
+
+Release 产物为未签名 APK（`app/build/outputs/apk/release/app-release-unsigned.apk`），需要自行签名。仓库根目录的 `DeltaForceWheel-v2.4.apk` 是原始发布版安装包，使用原签名。
+
+> 在 ARM64 Linux 上，Android SDK 自带的 aapt2 可能无法运行。可以使用系统发行版提供的 arm64 版 aapt2，并通过 Gradle 参数覆盖：
+>
+> ```bash
+> ./gradlew -Pandroid.aapt2FromMavenOverride=/usr/bin/aapt2 assembleDebug
+> ```
+
 ## 更新日志
 
 完整版本记录见 [CHANGELOG.md](./CHANGELOG.md)。
@@ -93,4 +127,4 @@
 
 ## 关于本仓库
 
-本仓库提供 Android 安装包、版本更新日志和使用说明。APK 已按上方 SHA-256 提供，可自行校验。
+本仓库提供 Android 工程源码、安装包、版本更新日志和使用说明。APK 已按上方 SHA-256 提供，可自行校验。
